@@ -1,0 +1,8 @@
+//
+// Created by Private on 16/11/2026.
+//
+
+#ifndef ADVENT_OF_CODE_MOVIETHEATER_H
+#define ADVENT_OF_CODE_MOVIETHEATER_H
+
+#endif //ADVENT_OF_CODE_MOVIETHEATER_H
