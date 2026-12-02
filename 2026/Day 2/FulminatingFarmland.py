@@ -1,6 +1,6 @@
 from collections import Counter
 
-PATH = "input.txt"
+PATH = "demo_input.txt"
 WAYPOINTS = "roygbv"
 
 def get_input(path: str) -> str:
@@ -31,7 +31,7 @@ def calculate_distance(distances_map:dict, program:str, waypoints: str = WAYPOIN
     return total_distance
 
 def calculate_max_distance(distances_map:dict[tuple[str,str],int],instructions_counter:Counter[str], waypoints= WAYPOINTS) -> int:
-    reversed_waypoint = waypoints[::-1]
+    reversed_waypoint = waypoints[0] + waypoints[:0:-1]
     optimal_program = "".join([color * instructions_counter[color] for color in reversed_waypoint])
     return calculate_distance(distances_map, optimal_program)
 
