@@ -1,4 +1,4 @@
-PATH = "demo_input.txt"
+PATH = "input.txt"
 
 def get_input(path: str) -> str:
     with open(path,"r",encoding="utf-8") as f:
