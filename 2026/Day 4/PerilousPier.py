@@ -9,21 +9,21 @@ def parse_input(raw:str) -> list[str]:
     return raw.split()
 
 def is_valid_instruction(instruction: list[str], sequence: str) -> bool:
-    length = len(instruction)
+    period = len(instruction)
     for i,sequence_color in enumerate(sequence):
-        instruction_color = instruction[i % length]
+        instruction_color = instruction[i % period]
         if sequence_color != "?":
             if instruction_color == "?":
-                instruction[i % length] = sequence_color
+                instruction[i % period] = sequence_color
             elif instruction_color != sequence_color:
                 return False
     return True
 
 def min_instructions(barcode: str) -> int:
 
-    for length in range(1,len(barcode)):
-        if is_valid_instruction(list(barcode[:length]),barcode[length:]):
-            return length
+    for period in range(1,len(barcode)):
+        if is_valid_instruction(list(barcode[:period]),barcode[period:]):
+            return period
 
     return len(barcode)
 
