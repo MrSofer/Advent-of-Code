@@ -36,11 +36,12 @@ def parse_input(raw: str) -> set[Callable[[int],int]]:
 
     return buttons
 
-def get_three_presses_number(buttons: set[Callable[[int],int]]) -> set[int]:
-    reachable = {0}
+def three_presses_count(buttons: set[Callable[[int],int]]) -> set[int]:
+    reachable = frontier = {0}
 
     for _ in range(3):
-        reachable |= {button(number) for button in buttons for number in reachable}
+        frontier = {button(number) for button in buttons for number in frontier} - reachable
+        reachable |= frontier
 
     return reachable
 
@@ -58,7 +59,7 @@ if __name__ == "__main__":
     text = get_input(PATH)
     buttons_set = parse_input(text)
 
-    three_presses = get_three_presses_number(buttons_set)
+    three_presses = three_presses_count(buttons_set)
     print(f"The sum of every number reachable in at most three button presses is {sum(three_presses)}")
 
     four_digits = all_reachable(buttons_set)
