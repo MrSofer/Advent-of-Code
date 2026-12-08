@@ -1,5 +1,4 @@
 from collections import defaultdict
-from collections.abc import Callable
 from copy import deepcopy
 
 PATH = "input.txt"
